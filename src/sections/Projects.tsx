@@ -1,87 +1,89 @@
 import { IoLink, IoLogoGithub } from "react-icons/io5";
+import SectionHeading from "../components/SectionHeading";
 
-const projects = [
+type Project = {
+  name: string;
+  image: string;
+  description: string;
+  links?: {
+    github?: string;
+    website?: string;
+  };
+  techStack: string[];
+};
+
+const projects: Project[] = [
   {
     name: "Safar, System for Accessible Friendly & Halal Travel Routes",
-    image: "img/safar.png",
+    image: "img/safar.webp",
     description: "an integrated web platform that provides a location-based (hyperlocal) halal tourism directory",
     links: {
       website: "https://safar.unsil.ac.id"
     },
     techStack: [
-      "next.js",
-      "TailwindCSS",
-      "Postgresql",
+      "Next.js",
+      "Tailwind CSS",
+      "PostgreSQL",
       "Prisma",
     ]
   },
   {
     name: "Wastelens",
-    image: "img/wastelens.png",
+    image: "img/wastelens.webp",
     description: "A waste management platform that connects citizens, environmental agencies, and field officers.",
     links: {
       website: "https://wastelens-green.up.railway.app"
     },
     techStack: [
-      "next.js",
-      "TailwindCSS",
-      "Postgresql",
+      "Next.js",
+      "Tailwind CSS",
+      "PostgreSQL",
       "Prisma",
     ]
   },
   {
     name: "BarberBrody",
-    image: "img/BarberBrody.png",
+    image: "img/BarberBrody.webp",
     description: "A barbershop reservation system",
     links: {
       github: "https://github.com/hanep77/barbershop"
     },
     techStack: [
-      "laravel",
-      "ReactJS",
+      "Laravel",
+      "React",
       "TypeScript",
-      "TailwindCSS"
+      "Tailwind CSS"
     ]
   },
   {
     name: "Kobama Event",
-    image: "img/kobama.png",
+    image: "img/kobama.webp",
     description: "An event ticketing platform",
     links: {
       website: "https://kobamaevent.com"
     },
     techStack: [
       "Laravel",
-      "ReactJS",
-      "TailwindCSS"
+      "React",
+      "Tailwind CSS"
     ]
   },
   {
     name: "Nepolia",
-    image: "img/nepolia.png",
+    image: "img/nepolia.webp",
     description: "A Social network",
     links: {
       github: "https://github.com/hanep77/nepolia",
       website: "https://nepolia.vercel.app"
     },
     techStack: [
-      "NextJS",
-      "TailwindCSS"
+      "Next.js",
+      "Tailwind CSS"
     ]
   },
-  // {
-  //   name: "PSA Card Submission",
-  //   image: "img/p-4.png",
-  //   description: "PSA Card Submission",
-  //   links: {
-  //   },
-  //   techStack: [
-  //     "Laravel"
-  //   ]
-  // },
   {
     name: "Psychoolab",
-    image: "img/psychoolab.png",
+    image: "img/psychoolab.webp",
     description: "A consulting web app",
     links: {
       website: "https://psychoolab.com"
@@ -94,53 +96,53 @@ const projects = [
   },
   {
     name: "NepType",
-    image: "img/neptype.png",
+    image: "img/neptype.webp",
     description: "Typing test website",
     links: {
       website: "https://neptype.vercel.app",
       github: "https://github.com/hanep77/neptype"
     },
     techStack: [
-      "ReactJS",
+      "React",
       "TypeScript",
-      "TailwindCSS"
+      "Tailwind CSS"
     ]
   },
   {
     name: "HPP Calculator",
-    image: "img/p-3.png",
+    image: "img/p-3.webp",
     description: "A web application designed to help businesses calculate Cost of Goods Sold",
     links: {
       github: "https://github.com/hanep77/hpp-calculator"
     },
     techStack: [
       "Laravel",
-      "ReactJS",
-      "TailwindCSS"
+      "React",
+      "Tailwind CSS"
     ]
   },
   {
     name: "Point of Sales",
-    image: "img/p-8.png",
+    image: "img/p-8.webp",
     description: "A system to help your business",
     links: {
       "github": "https://github.com/Hanep77/pos-fe"
     },
     techStack: [
-      "ReactJS",
-      "TailwindCSS"
+      "React",
+      "Tailwind CSS"
     ]
   },
   {
     name: "The Quiz",
-    image: "img/p-9.png",
+    image: "img/p-9.webp",
     description: "quiz web app",
     links: {
       "github": "https://github.com/Hanep77/the-quiz"
     },
     techStack: [
-      "ReactJS",
-      "TailwindCSS",
+      "React",
+      "Tailwind CSS",
       "Laravel"
     ]
   }
@@ -148,23 +150,47 @@ const projects = [
 
 export default function Projects() {
   return (
-    <section id="projects" className="min-h-screen m-auto bg-zinc-900">
-      <div className="max-w-screen-md m-auto py-20 px-4 2xl:pt-0 sm:px-0">
-        <h2 className="text-2xl font-bold text-center mb-5">
-          :<span className="text-blue-400">~</span><span className="text-green-400">$</span>Projects
-        </h2>
+    <section id="projects" aria-labelledby="projects-heading" className="m-auto bg-zinc-900 section-full-height">
+      <div className="max-w-screen-md m-auto py-20 px-4 sm:px-0 sm:py-24">
+        <SectionHeading id="projects-heading">Projects</SectionHeading>
         <div className="grid sm:grid-cols-2 gap-5">
           {projects.map(project =>
-            <div key={project.image} className="bg-zinc-800 border border-zinc-700 rounded overflow-hidden">
-              <div className="overflow-hidden">
-                <img src={project.image} alt={project.name} className="w-full" />
+            <div key={project.name} className="bg-zinc-800 border border-zinc-700 rounded overflow-hidden">
+              <div className="aspect-[16/10] overflow-hidden bg-zinc-900">
+                <img
+                  src={project.image}
+                  alt={`${project.name} screenshot`}
+                  loading="lazy"
+                  decoding="async"
+                  className="w-full h-full object-cover object-top transition-transform duration-300 hover:scale-105"
+                />
               </div>
               <div className="p-4">
-                <div className="flex justify-between">
-                  <h3 className="text-lg font-semibold">{project.name}</h3>
-                  <div className="flex gap-2 text-xl">
-                    {project.links.github && <a target="_blank" href={project.links.github}><IoLogoGithub /></a>}
-                    {project.links.website && <a target="_blank" href={project.links.website}><IoLink /></a>}
+                <div className="flex justify-between gap-2">
+                  <h3 className="text-lg font-semibold break-words">{project.name}</h3>
+                  <div className="flex gap-2 text-xl shrink-0">
+                    {project.links?.github && (
+                      <a
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        href={project.links.github}
+                        aria-label={`${project.name} source code on GitHub`}
+                        className="transition-colors hover:text-green-400"
+                      >
+                        <IoLogoGithub aria-hidden="true" />
+                      </a>
+                    )}
+                    {project.links?.website && (
+                      <a
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        href={project.links.website}
+                        aria-label={`Visit ${project.name} website`}
+                        className="transition-colors hover:text-green-400"
+                      >
+                        <IoLink aria-hidden="true" />
+                      </a>
+                    )}
                   </div>
                 </div>
                 <p className="text-zinc-400">{project.description}</p>

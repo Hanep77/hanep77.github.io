@@ -1,48 +1,37 @@
-import React, { Dispatch, FormEvent, SetStateAction, useEffect, useState } from "react";
-
-export type RulesType = {
-  command: string,
-  function: () => void
-}
+import { useState } from "react";
+import type { FormEvent, KeyboardEvent, RefObject } from "react";
 
 interface TerminalInputProps {
-  handleSubmit: (e: FormEvent) => void,
-  setRules: Dispatch<SetStateAction<RulesType[]>>,
-  setInputs: Dispatch<SetStateAction<string[]>>,
-  history: string[]
+  handleSubmit: (e: FormEvent<HTMLFormElement>) => void,
+  history: string[],
+  inputRef: RefObject<HTMLInputElement>
 }
 
-export default function TerminalInput({ handleSubmit, setRules, setInputs, history }: TerminalInputProps) {
+export default function TerminalInput({ handleSubmit, history, inputRef }: TerminalInputProps) {
   const [historyIndex, setHistoryIndex] = useState<number>(-1)
 
-  useEffect(() => {
-    // set terminal commands
-    setRules([
-      {
-        command: "clear",
-        function: () => {
-          setInputs([]);
-        }
-      }
-    ]);
-  }, []);
+  const handleKey = (e: KeyboardEvent<HTMLInputElement>) => {
+    const input = e.currentTarget
 
-  const handleKey = (e: React.KeyboardEvent) => {
     // handle ArrowUp key input
     if (e.key === "ArrowUp") {
-      const currentHistoryIndex = historyIndex + 1;
-      if (history[currentHistoryIndex]) {
-        (e.target as HTMLInputElement).value = history[currentHistoryIndex]
-      }
-      historyIndex < history.length - 1 && setHistoryIndex(currentHistoryIndex);
+      e.preventDefault()
+      if (history.length === 0) return
+
+      const currentHistoryIndex = Math.min(historyIndex + 1, history.length - 1)
+      input.value = history[currentHistoryIndex] ?? ""
+      setHistoryIndex(currentHistoryIndex)
       return
     }
 
-    // handle ArowDown key input
+    // handle ArrowDown key input
     if (e.key === "ArrowDown") {
-      const currentHistoryIndex = historyIndex - 1;
-      (e.target as HTMLInputElement).value = history[currentHistoryIndex] ? history[currentHistoryIndex] : ""
-      historyIndex >= 0 && setHistoryIndex(currentHistoryIndex);
+      e.preventDefault()
+      if (historyIndex === -1) return
+
+      const currentHistoryIndex = historyIndex - 1
+      input.value = currentHistoryIndex >= 0 ? history[currentHistoryIndex] ?? "" : ""
+      setHistoryIndex(currentHistoryIndex)
       return
     }
 
@@ -55,9 +44,20 @@ export default function TerminalInput({ handleSubmit, setRules, setInputs, histo
   return (
     <div>
       <form onSubmit={handleSubmit} className="flex gap-1">
-        <label><span className="text-green-300">hanep:</span><span className="text-blue-300">~</span>$ </label>
-        <input onKeyUp={handleKey} type="text" id="input" name="input" className="flex-grow bg-transparent outline-none"
-          autoFocus={true} autoCorrect="off" spellCheck="false" autoComplete="off" autoCapitalize="off" />
+        <label htmlFor="input" className="shrink-0"><span className="text-green-300">hanep:</span><span className="text-blue-300">~</span>$ </label>
+        <input
+          ref={inputRef}
+          onKeyDown={handleKey}
+          type="text"
+          id="input"
+          name="input"
+          aria-label="Terminal command"
+          className="min-w-0 flex-grow bg-transparent outline-none"
+          autoCorrect="off"
+          spellCheck="false"
+          autoComplete="off"
+          autoCapitalize="off"
+        />
       </form>
     </div>
   )
