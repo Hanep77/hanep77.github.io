@@ -14,6 +14,43 @@ type Project = {
 
 const projects: Project[] = [
   {
+    name: "Unsil Scholar",
+    image: "img/scholar.webp",
+    description: "Platform repositori riset institusi untuk mempublikasikan profil dosen, publikasi, proyek, paten, pengabdian, dan tugas akhir.",
+    links: {
+      website: "https://scholar.if.unsil.ac.id"
+    },
+    techStack: [
+      "Laravel",
+    ]
+  },
+  {
+    name: "Ruang Dosen",
+    image: "img/ruang_dosen.webp",
+    description: "Platform LMS berbasis web untuk mengelola perkuliahan dan praktikum: manajemen mata kuliah, materi, tugas & penilaian, presensi praktikum.",
+    links: {
+      website: "https://class.if.unsil.ac.id"
+    },
+    techStack: [
+      "Laravel",
+      "Inertia.js",
+      "React.js",
+      "TailwindCSS",
+    ]
+  },
+  {
+    name: "Website Informatika Unsil",
+    image: "img/if.webp",
+    description: "Berkontribusi pada pengembangan frontend portal IFUNSIL bagian dari migrasi dari wordpress ke techstack modern",
+    links: {
+      website: "https://if.unsil.ac.id"
+    },
+    techStack: [
+      "Next.js",
+      "TailwindCSS",
+    ]
+  },
+  {
     name: "Safar, System for Accessible Friendly & Halal Travel Routes",
     image: "img/safar.webp",
     description: "an integrated web platform that provides a location-based (hyperlocal) halal tourism directory",
